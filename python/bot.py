@@ -82,6 +82,10 @@ DEFAULT_SYMBOLS = (
     "BTC-PERP.HYPERLIQUID",
     "ETH-PERP.HYPERLIQUID",
     "SOL-PERP.HYPERLIQUID",
+    "HYPE-PERP.HYPERLIQUID",
+    "NEAR-PERP.HYPERLIQUID",
+    "XRP-PERP.HYPERLIQUID",
+    "ZEC-PERP.HYPERLIQUID",
 )
 SYMBOL_RE = re.compile(r"^[A-Z0-9]+-PERP\.HYPERLIQUID$")
 COMMIT8_RE = re.compile(r"^[0-9a-f]{8}$")
@@ -110,12 +114,16 @@ FUNDING_ADVERSE_MAX = 0.0005  # skip entries paying > 0.05%/hour funding
 POLL_DEFAULT_SEC = 300
 HISTORY_KEEP = 240       # snapshots retained per symbol in the state file
 
-# Quantity precision per coin, mirroring the venue's size decimals. Buys are
-# sent as notional (the API sizes them), sells as an explicit quantity
-# floored to these decimals so a short open or trim is never rounded up
-# past the intended exposure. Unknown coins get a conservative 4 decimals.
-QTY_DECIMALS = {"BTC": 5, "ETH": 4, "SOL": 2}
-QTY_DECIMALS_DEFAULT = 4
+# Quantity precision per coin, mirroring the venue's qty_increment for
+# each listed perp (verified against GET /v1/instruments: BTC 0.00001,
+# ETH 0.0001, SOL/HYPE/ZEC 0.01, NEAR 0.1, XRP 1). Buys are sent as
+# notional (the API sizes them), sells as an explicit quantity floored
+# to these decimals so a short open or trim is never rounded up past
+# the intended exposure, and never refused for qty_increment. Unknown
+# coins get a conservative 2 decimals.
+QTY_DECIMALS = {"BTC": 5, "ETH": 4, "SOL": 2, "HYPE": 2, "ZEC": 2,
+                "NEAR": 1, "XRP": 0}
+QTY_DECIMALS_DEFAULT = 2
 
 
 def floor_qty_for(symbol: str, qty: float) -> float:

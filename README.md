@@ -14,7 +14,8 @@ rewards an equally large up day; a single liquidation floors the score, and
 only a score above cash par (zero) can take a prize. So this bot trades like
 it has something to lose:
 
-- **Trend, both ways.** For BTC, ETH and SOL perpetuals
+- **Trend, both ways.** For the listed USD perpetuals (BTC, ETH, SOL,
+  HYPE, NEAR, XRP and ZEC)
   (`<BASE>-PERP.HYPERLIQUID`, `asset_class: "crypto"` — never spot), a
   12-vs-36-bar EMA gap on 15-minute closes must agree with a 12-bar
   rate-of-change before the bot goes long or short. Disagreement means flat.
